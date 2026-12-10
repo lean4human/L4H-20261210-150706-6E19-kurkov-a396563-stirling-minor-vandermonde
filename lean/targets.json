@@ -24,6 +24,30 @@
           "value": "这一恒等式将无符号第一类斯特林数的子式表示为带平方范德蒙德因子的有限交错和。它涵盖 $m=2$ 时的原数表及所有正整数参数 $m$。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n = 0 and k = 0 as independent boundary cases. The determinant of the empty matrix and every empty product are one. At m = 1 the pair product is empty.",
+        "correspondence": {
+          "conclusion": "Every permitted triple gives equality in ℚ between the determinant and the alternating sum divided by the full factorial product.",
+          "correspondence": "The target uses Fin k and Fin m for positions, Antitone maps to Fin (n + 1) for values, and rational arithmetic for the determinant and sum. Adding one to position values gives the source indices.",
+          "definitions": "The entries are unsigned first-kind Stirling numbers, the subscripted power is a falling factorial, and the sum is indexed by weakly decreasing bounded tuples.",
+          "hypotheses": "The array indexing and the nested sum give the intended natural parameters n and k and positive m. The fixed archive makes these quantifiers explicit.",
+          "reviewer": "site-review-l81zd95k9veC1zHRvZ0tAzB6Lqd9GShPQd1dZC1mDQE",
+          "scope": "The obligation is the sole three-parameter conjecture in the OEIS formula field, credited to Kurkov. The named archive follow-ups fall outside the quantified equality.",
+          "source_statement": "OEIS A396563, approved revision 15, FORMULA (%F), asks for equality of the determinant B(n,k,m) and the entire normalized nested sum."
+        },
+        "dependencies": "The target uses Mathlib for first-kind Stirling numbers, falling factorials, determinants, finite sums and products, and rational arithmetic. The pinned TrureTuring theorem supplies the proof reference.",
+        "domains": "The target quantifies over n, k and m in ℕ with 1 ≤ m. Every chain value is an integer between 0 and n. The arithmetic of the equality and both divisions is in ℚ.",
+        "evidence": {
+          "audit_sha256": "bf6e8cb5570f26bd1eeee03a58021be054b9e337fbf1080a50a9cef68e50492e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2981c5976b11211534421cac270f76826f17c09cc9af64128511357ceffb7527"
+        },
+        "nonvacuity": "For example n = 0, k = 1, m = 1 meets the guard and has a nonempty matrix index and the all-zero chain. Such a chain exists throughout the stated domain.",
+        "preparer": "site-publication-878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
+        "reviewer": "site-review-l81zd95k9veC1zHRvZ0tAzB6Lqd9GShPQd1dZC1mDQE",
+        "source_sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4",
+        "target_digest": "60897998749502fba6bf0c3e7100ffbf50eea39bbb339455e109e1ca557b85bf"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
         "sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "60897998749502fba6bf0c3e7100ffbf50eea39bbb339455e109e1ca557b85bf"
     }
   }
