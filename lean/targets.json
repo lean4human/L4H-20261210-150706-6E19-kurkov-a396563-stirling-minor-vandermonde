@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150706-6E19-kurkov-a396563-stirling-minor-vandermonde",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c(a,b)$ denote the unsigned Stirling number of the first kind, and let $(x)_r=\\prod_{h=0}^{r-1}(x-h)$ denote the falling factorial. For nonnegative integers $n,k$ and a positive integer $m$, define the determinant\n$$\nB(n,k,m)=\\det\\bigl[c(n+m+i,n+j)\\bigr]_{1\\le i,j\\le k}.\n$$\n\nKurkov conjectured that for every such triple the following identity holds.\n\n$$\n\\begin{aligned}\nB(n,k,m)={}&\\frac{1}{\\prod_{i=0}^{m-1}(n+i)!}\n\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge0}(-1)^{j_1+\\cdots+j_m}\\\\\n&\\quad\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\quad\\cdot\\prod_{t=1}^{m}\n\\frac{(n+t-1)_{j_t}(n-j_t+t)^{n+k}}{(j_t+m-t)!}.\n\\end{aligned}\n$$",
+          "title": "Kurkov's three-parameter Stirling minor conjecture in OEIS A396563",
+          "value": "The identity expresses an unsigned first-kind Stirling minor as a finite alternating sum weighted by squared Vandermonde factors. It applies to the published array at $m=2$ and to every positive parameter $m$."
+        },
+        "zh": {
+          "statement": "设 $c(a,b)$ 为无符号第一类斯特林数，$(x)_r=\\prod_{h=0}^{r-1}(x-h)$ 为下降阶乘。对非负整数 $n,k$ 和正整数 $m$，定义行列式\n$$\nB(n,k,m)=\\det\\bigl[c(n+m+i,n+j)\\bigr]_{1\\le i,j\\le k}.\n$$\n\nKurkov 猜想，对每组满足上述条件的参数，以下恒等式成立。\n\n$$\n\\begin{aligned}\nB(n,k,m)={}&\\frac{1}{\\prod_{i=0}^{m-1}(n+i)!}\n\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge0}(-1)^{j_1+\\cdots+j_m}\\\\\n&\\quad\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\quad\\cdot\\prod_{t=1}^{m}\n\\frac{(n+t-1)_{j_t}(n-j_t+t)^{n+k}}{(j_t+m-t)!}.\n\\end{aligned}\n$$",
+          "title": "Kurkov 在 OEIS A396563 中的三参数斯特林子式猜想",
+          "value": "这一恒等式将无符号第一类斯特林数的子式表示为带平方范德蒙德因子的有限交错和。它涵盖 $m=2$ 时的原数表及所有正整数参数 $m$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "A396563, approved revision #15 (1 June 2026, 13:43:04), FORMULA (%F), the sole conjecture beginning “Conjecture: B(n, k, m) =”. The NAME (%N), Maple (%p), PARI (%o) and OFFSET (%O) fields specify the array case with $m=2$ and its indexing. Author (%A) credits Mikhail Kurkov on 29 May 2026.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov is credited with the sole FORMULA conjecture in approved revision #15 of OEIS A396563. The TrureTuring team subsequently supplied the complete Lean proof at the pinned theorem D5.S3.Combinatorics.BinomialBases.KurkovStirlingMinorVandermondeSum.result (revision 5c944556f920f3b2806b458e82866ad0544e7b5b). The theorem uses the same determinant, weakly decreasing summation indices, rational summand, normalization and parameter range.",
+        "revision": "878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
+        "sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4"
+      },
+      "state": "preparing",
+      "target_digest": "60897998749502fba6bf0c3e7100ffbf50eea39bbb339455e109e1ca557b85bf"
+    }
+  }
 }
