@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both n and k may be zero under the guard, and m = 1 is its least permitted integer.",
+      "clause": "universal-equality",
+      "conclusion": "The Lean proposition asserts B = sourceRHS, the same positive assertion of equality as Kurkov’s conjecture.",
+      "definitions": "The final proposition compares the rational Stirling minor B with the entire normalized chain sum sourceRHS.",
+      "dependencies": "The proposition invokes the local determinant and normalized sum, and depends on no assumed conjecture or previous theorem.",
+      "hypotheses": "The domain in the README and fixed archive is n,k ≥ 0 and m ≥ 1. The natural binders and the guard 1 ≤ m implement it.",
+      "nonvacuity": "The triple n = 0, k = 0, m = 1 satisfies the domain, so the implication has actual admissible instances.",
+      "quantifiers": "The phrase every such triple means universal quantification over the independent parameters n, k and m.",
+      "scope_and_credit": "This is Kurkov’s sole FORMULA conjecture in OEIS A396563 revision 15. TrureTuring’s result is the later formal resolution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 gives the empty matrix, whose determinant is one. For k = 1 both source positions equal one.",
+      "clause": "unsigned-stirling-determinant",
+      "conclusion": "The row argument is n+m+i and the column argument is n+j in the stated order, and Matrix.det forms B.",
+      "definitions": "The README defines c as unsigned first-kind Stirling. Nat.stirlingFirst supplies that count before its cast to ℚ.",
+      "dependencies": "This expression uses Mathlib Matrix.det, Fin k, Nat.stirlingFirst and the natural-to-rational cast.",
+      "hypotheses": "The Fin k indices give positive source positions i.val + 1 and j.val + 1 within the declared k by k shape.",
+      "nonvacuity": "At n = 0, k = 1, m = 1 the single entry is c(2,1), so the definition has a concrete nonempty case.",
+      "quantifiers": "For every admissible triple, row and column positions independently range over the k values 1 through k.",
+      "scope_and_credit": "The determinant is the left side of Kurkov’s %F conjecture. The OEIS array in %N uses its m = 2 specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n = 0 the chain is uniquely all zero. If m = 1 every single value from zero through n is permitted.",
+      "clause": "weakly-decreasing-chain",
+      "conclusion": "The finite sum in sourceRHS enumerates every nested index tuple once, preserving repeated adjacent values.",
+      "definitions": "A chain is a function with m ordered positions and values in Fin (n + 1). Antitone imposes the weak order.",
+      "dependencies": "Mathlib provides Fin, Antitone and the inferred Fintype instance for the antitone subtype used by the sum.",
+      "hypotheses": "The finite codomain supplies both bounds and Antitone exactly expresses the nested upper bound at successive positions.",
+      "nonvacuity": "The all-zero function is antitone for every admissible n and m and supplies a summation index.",
+      "quantifiers": "For fixed n and m, the sum ranges over all and only weakly decreasing m-tuples of integer values from zero to n.",
+      "scope_and_credit": "The nested loops occur in Kurkov’s %F. The pinned KurkovNestedStirlingIdentity module supplies the same carrier to the proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-zero chain gives exponent zero and sign one. At m = 1 the exponent is the sole chain value.",
+      "clause": "alternating-sign",
+      "conclusion": "The Lean power equals the displayed sign factor and is multiplied by the remaining factors for the same chain.",
+      "definitions": "The base is the rational number −1, and each natural value (j.val t).val is the literal source index j_t.",
+      "dependencies": "The sign uses a finite natural sum for its exponent and natural exponentiation of a rational base.",
+      "hypotheses": "The bounded chain supplies nonnegative exponents, with no parity restriction on the tuples admitted to the sum.",
+      "nonvacuity": "For n = 1 and m = 1 the chains with values zero and one give the two possible signs.",
+      "quantifiers": "There is one alternating sign for each chain, and the exponent sums over all m positions of that chain.",
+      "scope_and_credit": "The alternating sign is a factor of Kurkov’s single summand in %F, within the full equality proved by TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m = 1 the pair set is empty and the factor is one. Equal adjacent chain values remain allowed.",
+      "clause": "squared-pair-factor",
+      "conclusion": "Every strictly ordered pair contributes one squared factor to the term, with its source difference and exponent preserved.",
+      "definitions": "The factor is the square of the source difference j_q − j_p + p − q, evaluated in ℚ.",
+      "dependencies": "The formula uses Mathlib Fin order, the finite strict upper interval Ioi, and rational subtraction and powers.",
+      "hypotheses": "Ioi q contains exactly the positions p with q < p. Because both positions shift by one, their difference is preserved.",
+      "nonvacuity": "For m = 2 the pair q = 1, p = 2 exists even on the all-zero chain, where its squared factor is one.",
+      "quantifiers": "The outer product takes each q from one to m and the inner product takes each strictly greater p through m.",
+      "scope_and_credit": "Kurkov’s %F includes exactly this squared product. The m = 2 array is a special case of the full identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When j_t = 0 the falling factorial is one. At t = 1 its starting value is n.",
+      "clause": "falling-factorial",
+      "conclusion": "The term casts the falling factorial to ℚ and multiplies it by the numerator power before the position denominator.",
+      "definitions": "Nat.descFactorial represents the descending factors x, x−1, through x−r+1, with empty product one.",
+      "dependencies": "Mathlib Nat.descFactorial is applied before the natural-to-rational cast. Its arguments are the literal source start and length.",
+      "hypotheses": "The bound j_t ≤ n ≤ n+t−1 ensures that the natural falling factorial has the ordinary source factors.",
+      "nonvacuity": "For n = 2, t = 1 and j_t = 1, the descending product is the single factor two.",
+      "quantifiers": "At each source position t from one to m, the falling factorial has length j_t and starting value n+t−1.",
+      "scope_and_credit": "Kurkov defines the falling factorial explicitly in the same %F entry. The README renames its dummy length and index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n+k = 0, the power equals one. At t = m the position denominator becomes j_t factorial.",
+      "clause": "position-factors",
+      "conclusion": "The exponent is n+k and the factorial denominator belongs inside each position factor, preserving the whole product.",
+      "definitions": "The factor is the falling factorial times (n−j_t+t) to the power n+k, divided by (j_t+m−t) factorial.",
+      "dependencies": "Lean uses natural factorials and natural exponents and performs the multiplication and division of these factors in ℚ.",
+      "hypotheses": "The bounds j_t ≤ n and t ≤ m prevent either natural subtraction from truncating its intended integer value.",
+      "nonvacuity": "Every factorial denominator is positive, including 0! = 1, so all position divisions have nonzero denominators.",
+      "quantifiers": "Each chain term has one rational factor for each of the m positions, with source t equal to t.val + 1.",
+      "scope_and_credit": "These factors are the literal position product of Kurkov’s %F, including the shift t−1 in the falling factorial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the product is n factorial. At n = 0 its first factor is 0 factorial, equal to one.",
+      "clause": "full-normalization",
+      "conclusion": "Dividing the whole chain sum by the product equals multiplying the whole sum by the reciprocal displayed in the README.",
+      "definitions": "The product uses exactly the rational casts of (n+i) factorial, with the unshifted Fin m value as source i.",
+      "dependencies": "This uses the finite chain sum, a Fin m product of factorials, and rational division by that product.",
+      "hypotheses": "All factorial arguments are natural and all factorials are positive. The product divisor is therefore nonzero.",
+      "nonvacuity": "Each permitted m has an index i = 0 and every denominator factor has a defined positive value.",
+      "quantifiers": "The outer denominator ranges over i from zero through m−1 and is shared by the sum over every chain.",
+      "scope_and_credit": "The outer product is the final denominator in Kurkov’s %F and is distinct from the position denominators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definitions include the zero-size determinant at k = 0 and the empty pair product at m = 1.",
+      "clause": "rational-and-empty-conventions",
+      "conclusion": "The determinant value and normalized sum are both compared in ℚ, so fractional summands retain their exact values.",
+      "definitions": "Mathlib finite products use the multiplicative identity on empty index sets, as does the determinant of a zero-size matrix.",
+      "dependencies": "The target B definition and sourceTerm complement this sourceRHS fragment through Matrix.det and rational factor division.",
+      "hypotheses": "The explicit division type is ℚ, and factorial positivity ensures both classes of ratios have nonzero denominators.",
+      "nonvacuity": "Admissible boundary parameters n = 0, k = 0, m = 1 exercise the empty-matrix and empty-pair conventions.",
+      "quantifiers": "These conventions apply throughout the natural parameter range and to every finite product appearing in the identity.",
+      "scope_and_credit": "The README makes the conventions for Kurkov’s displayed expression explicit, in agreement with the fixed archive’s literal target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2981c5976b11211534421cac270f76826f17c09cc9af64128511357ceffb7527",
+  "repository": "lean4human/L4H-20261210-150706-6E19-kurkov-a396563-stirling-minor-vandermonde",
+  "reviewer_operation": "site-review-l81zd95k9veC1zHRvZ0tAzB6Lqd9GShPQd1dZC1mDQE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A396563 revision 15 contains one FORMULA conjecture, credited to Mikhail Kurkov. Its determinant, index bounds, sign, squared pair factor, falling factorial, position power and denominator, and global normalization are each accounted for by exact frozen README and Target fragments. The natural parameter interpretation agrees with the array examples and the fixed archive’s explicit quantifiers. The equality includes both zero boundaries and uses rational arithmetic. TrureTuring’s pinned theorem proves that same proposition. The archive names separate extensions and corollaries outside this source claim.",
+  "source_digest": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4",
+  "target_id": "proposition"
+}

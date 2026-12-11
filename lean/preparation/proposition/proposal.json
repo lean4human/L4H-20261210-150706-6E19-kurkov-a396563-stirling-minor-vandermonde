@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Kurkov conjectured that for every such triple the following identity holds.",
+      "id": "universal-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℕ) (m : ℕ), 1 ≤ m →\n    KurkovA396563.B n k m = KurkovA396563.sourceRHS n k m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(n,k,m)=\\det\\bigl[c(n+m+i,n+j)\\bigr]_{1\\le i,j\\le k}.",
+      "id": "unsigned-stirling-determinant",
+      "lean_fragment": "def KurkovA396563.B (n k m : ℕ) : ℚ :=\n  Matrix.det (fun i j : Fin k =>\n    (Nat.stirlingFirst (n + m + (i.val + 1)) (n + (j.val + 1)) : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The summation uses integer indices $n\\ge j_1\\ge\\cdots\\ge j_m\\ge0$.",
+      "id": "weakly-decreasing-chain",
+      "lean_fragment": "def KurkovA396563.Chain (n m : ℕ) := {j : Fin m → Fin (n + 1) // Antitone j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge0}(-1)^{j_1+\\cdots+j_m}",
+      "id": "alternating-sign",
+      "lean_fragment": "(-1 : ℚ) ^ (∑ t : Fin m, (j.val t).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2",
+      "id": "squared-pair-factor",
+      "lean_fragment": "(∏ q : Fin m, ∏ p ∈ Ioi q,\n      (((j.val q).val : ℚ) - (j.val p).val + p.val - q.val) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(x)_r=\\prod_{h=0}^{r-1}(x-h)$ denote the falling factorial.",
+      "id": "falling-factorial",
+      "lean_fragment": "((n + t.val).descFactorial (j.val t).val : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{t=1}^{m}\n\\frac{(n+t-1)_{j_t}(n-j_t+t)^{n+k}}{(j_t+m-t)!}",
+      "id": "position-factors",
+      "lean_fragment": "∏ t : Fin m,\n      ((n + t.val).descFactorial (j.val t).val : ℚ) *\n        ((n - (j.val t).val + (t.val + 1) : ℕ) : ℚ) ^ (n + k) /\n          (((j.val t).val + m - (t.val + 1)).factorial : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{\\prod_{i=0}^{m-1}(n+i)!}",
+      "id": "full-normalization",
+      "lean_fragment": "noncomputable def KurkovA396563.sourceRHS (n k m : ℕ) : ℚ :=\n  (∑ j : KurkovA396563.Chain n m, KurkovA396563.sourceTerm k j) /\n    (∏ i : Fin m, ((n + i.val).factorial : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Empty products and the determinant of the $0\\times0$ matrix are $1$. The equality is in $\\mathbb{Q}$, with the factorial denominators interpreted there.",
+      "id": "rational-and-empty-conventions",
+      "lean_fragment": "noncomputable def KurkovA396563.sourceRHS (n k m : ℕ) : ℚ :=\n  (∑ j : KurkovA396563.Chain n m, KurkovA396563.sourceTerm k j) /\n    (∏ i : Fin m, ((n + i.val).factorial : ℚ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture gives a single rational sum for the array at m = 2 and the full family with positive m, with the matrix size and shift varying independently.",
+      "credit": "Mikhail Kurkov is credited for the conjecture in OEIS A396563, approved revision 15. TrureTuring later formalized the full equality in KurkovStirlingMinorVandermondeSum.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "Kurkov’s identity expresses an unsigned first-kind Stirling minor as a finite alternating sum weighted by a squared Vandermonde factor.",
+      "statement": "Let $c(a,b)$ denote the unsigned Stirling number of the first kind, and let $(x)_r=\\prod_{h=0}^{r-1}(x-h)$ denote the falling factorial. For nonnegative integers $n,k$ and a positive integer $m$, define the determinant\n$$\nB(n,k,m)=\\det\\bigl[c(n+m+i,n+j)\\bigr]_{1\\le i,j\\le k}.\n$$\n\nKurkov conjectured that for every such triple the following identity holds.\n\n$$\n\\begin{aligned}\nB(n,k,m)={}&\\frac{1}{\\prod_{i=0}^{m-1}(n+i)!}\n\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge0}(-1)^{j_1+\\cdots+j_m}\\\\\n&\\quad\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\quad\\cdot\\prod_{t=1}^{m}\n\\frac{(n+t-1)_{j_t}(n-j_t+t)^{n+k}}{(j_t+m-t)!}.\n\\end{aligned}\n$$",
+      "title": "Kurkov's three-parameter Stirling minor conjecture in OEIS A396563"
+    },
+    "zh": {
+      "contribution": "该猜想给出同一个有理数求和式，涵盖参数 m = 2 的原数表和所有正整数 m 的情形。矩阵大小和参数位移可以独立变化。",
+      "credit": "OEIS A396563 第 15 版公式栏的猜想归功于 Mikhail Kurkov。TrureTuring 团队随后在提交 5c944556f920f3b2806b458e82866ad0544e7b5b 的 KurkovStirlingMinorVandermondeSum.result 中形式化了完整等式。",
+      "motivation": "Kurkov 的恒等式将无符号第一类斯特林数的子式写成带范德蒙德平方因子的有限交错和。",
+      "statement": "设 $c(a,b)$ 为无符号第一类斯特林数，$(x)_r=\\prod_{h=0}^{r-1}(x-h)$ 为下降阶乘。对非负整数 $n,k$ 和正整数 $m$，定义行列式\n$$\nB(n,k,m)=\\det\\bigl[c(n+m+i,n+j)\\bigr]_{1\\le i,j\\le k}.\n$$\n\nKurkov 猜想，对每组满足上述条件的参数，以下恒等式成立。\n\n$$\n\\begin{aligned}\nB(n,k,m)={}&\\frac{1}{\\prod_{i=0}^{m-1}(n+i)!}\n\\sum_{n\\ge j_1\\ge\\cdots\\ge j_m\\ge0}(-1)^{j_1+\\cdots+j_m}\\\\\n&\\quad\\cdot\\prod_{1\\le q<p\\le m}(j_q-j_p+p-q)^2\\\\\n&\\quad\\cdot\\prod_{t=1}^{m}\n\\frac{(n+t-1)_{j_t}(n-j_t+t)^{n+k}}{(j_t+m-t)!}.\n\\end{aligned}\n$$",
+      "title": "Kurkov 在 OEIS A396563 中的三参数斯特林子式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150706-6E19-kurkov-a396563-stirling-minor-vandermonde",
+  "review_scope": {
+    "boundary_cases": "The target includes n = 0 and k = 0 as independent boundary cases. The determinant of the empty matrix and every empty product are one. At m = 1 the pair product is empty.",
+    "correspondence": {
+      "conclusion": "Every permitted triple gives equality in ℚ between the determinant and the alternating sum divided by the full factorial product.",
+      "correspondence": "The target uses Fin k and Fin m for positions, Antitone maps to Fin (n + 1) for values, and rational arithmetic for the determinant and sum. Adding one to position values gives the source indices.",
+      "definitions": "The entries are unsigned first-kind Stirling numbers, the subscripted power is a falling factorial, and the sum is indexed by weakly decreasing bounded tuples.",
+      "hypotheses": "The array indexing and the nested sum give the intended natural parameters n and k and positive m. The fixed archive makes these quantifiers explicit.",
+      "reviewer": "site-review-l81zd95k9veC1zHRvZ0tAzB6Lqd9GShPQd1dZC1mDQE",
+      "scope": "The obligation is the sole three-parameter conjecture in the OEIS formula field, credited to Kurkov. The named archive follow-ups fall outside the quantified equality.",
+      "source_statement": "OEIS A396563, approved revision 15, FORMULA (%F), asks for equality of the determinant B(n,k,m) and the entire normalized nested sum."
+    },
+    "dependencies": "The target uses Mathlib for first-kind Stirling numbers, falling factorials, determinants, finite sums and products, and rational arithmetic. The pinned TrureTuring theorem supplies the proof reference.",
+    "domains": "The target quantifies over n, k and m in ℕ with 1 ≤ m. Every chain value is an integer between 0 and n. The arithmetic of the equality and both divisions is in ℚ.",
+    "nonvacuity": "For example n = 0, k = 1, m = 1 meets the guard and has a nonempty matrix index and the all-zero chain. Such a chain exists throughout the stated domain.",
+    "preparer": "site-publication-878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
+    "reviewer": "site-review-l81zd95k9veC1zHRvZ0tAzB6Lqd9GShPQd1dZC1mDQE",
+    "source_sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4",
+    "target_digest": "60897998749502fba6bf0c3e7100ffbf50eea39bbb339455e109e1ca557b85bf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "A396563, approved revision #15 (1 June 2026, 13:43:04), FORMULA (%F), the sole conjecture beginning “Conjecture: B(n, k, m) =”. The NAME (%N), Maple (%p), PARI (%o) and OFFSET (%O) fields specify the array case with $m=2$ and its indexing. Author (%A) credits Mikhail Kurkov on 29 May 2026.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov is credited with the sole FORMULA conjecture in approved revision #15 of OEIS A396563. The TrureTuring team subsequently supplied the complete Lean proof at the pinned theorem D5.S3.Combinatorics.BinomialBases.KurkovStirlingMinorVandermondeSum.result (revision 5c944556f920f3b2806b458e82866ad0544e7b5b). The theorem uses the same determinant, weakly decreasing summation indices, rational summand, normalization and parameter range.",
+    "revision": "878d4d9e80c3c9809f2b41a6c1d673c6417fc4aa",
+    "sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4"
+  },
+  "source_digest": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4",
+  "sources": {
+    "README.md": {
+      "sha256": "7998a05b5048f125956e3d21be048464194d4a223f1ab9556c95fcc578704db4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset BigOperators Matrix\n\ndef KurkovA396563.Chain (n m : ℕ) := {j : Fin m → Fin (n + 1) // Antitone j}\n\nnoncomputable instance (n m : ℕ) : Fintype (KurkovA396563.Chain n m) := by\n  classical\n  unfold KurkovA396563.Chain\n  infer_instance\n\ndef KurkovA396563.B (n k m : ℕ) : ℚ :=\n  Matrix.det (fun i j : Fin k =>\n    (Nat.stirlingFirst (n + m + (i.val + 1)) (n + (j.val + 1)) : ℚ))\n\ndef KurkovA396563.sourceTerm {n m : ℕ} (k : ℕ) (j : KurkovA396563.Chain n m) : ℚ :=\n  (-1 : ℚ) ^ (∑ t : Fin m, (j.val t).val) *\n    (∏ q : Fin m, ∏ p ∈ Ioi q,\n      (((j.val q).val : ℚ) - (j.val p).val + p.val - q.val) ^ 2) *\n    ∏ t : Fin m,\n      ((n + t.val).descFactorial (j.val t).val : ℚ) *\n        ((n - (j.val t).val + (t.val + 1) : ℕ) : ℚ) ^ (n + k) /\n          (((j.val t).val + m - (t.val + 1)).factorial : ℚ)\n\nnoncomputable def KurkovA396563.sourceRHS (n k m : ℕ) : ℚ :=\n  (∑ j : KurkovA396563.Chain n m, KurkovA396563.sourceTerm k j) /\n    (∏ i : Fin m, ((n + i.val).factorial : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (k : ℕ) (m : ℕ), 1 ≤ m →\n    KurkovA396563.B n k m = KurkovA396563.sourceRHS n k m\n",
+    "state": "preparing",
+    "target_digest": "60897998749502fba6bf0c3e7100ffbf50eea39bbb339455e109e1ca557b85bf"
+  },
+  "target_id": "proposition"
+}
